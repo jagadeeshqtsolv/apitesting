@@ -30,4 +30,7 @@ test('Salsesforce - SOQL Query', { tag: ["@P1","@salsesforce-soql-query","@req-3
   await test.step('Click — Query DbQueries.findAccountsUsingSOQL', async () => {
     Object.assign(vars, await dbQueries.findAccountsUsingSOQL(vars));
   });
+  await test.step('Custom code', async () => {
+    console.log(vars)
+  });
 });

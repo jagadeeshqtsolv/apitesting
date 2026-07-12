@@ -76,6 +76,12 @@
             "targetDescription": "Query DbQueries.findAccountsUsingSOQL",
             "screenName": "DbQueries",
             "pageObjectMethod": "findAccountsUsingSOQL"
+          },
+          {
+            "id": "step2",
+            "action": "tap",
+            "targetDescription": "Custom code",
+            "customCode": "console.log(vars)"
           }
         ],
         "tags": []
