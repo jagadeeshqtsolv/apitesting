@@ -39,6 +39,27 @@
           }
         ],
         "tags": []
+      },
+      {
+        "id": "re-usable-api-demo-usecase",
+        "title": "Re-usable - API - Demo Usecase",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "step1",
+            "action": "tap",
+            "targetDescription": "Reusable method created using api;s",
+            "screenName": "APIFlowsPage",
+            "pageObjectMethod": "reusableDemoUseCase"
+          }
+        ],
+        "tags": [
+          "reusable"
+        ]
       }
     ]
   }

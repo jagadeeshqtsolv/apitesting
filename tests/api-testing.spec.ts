@@ -15,3 +15,10 @@ test('API Testing - Demo', { tag: ["@P1","@api-testing-demo","@req-3e17f99e-475e
     Object.assign(vars, await importedApis.refreshToken(request, vars));
   });
 });
+
+test('Re-usable - API - Demo Usecase', { tag: ["@reusable","@P1","@re-usable-api-demo-usecase","@req-3e17f99e-475e-4a3f-9d25-0a6d73a01b3b"] }, async ({ page, aPIFlowsPage, request }) => {
+  const vars: Record<string, string> = {};
+  await test.step('Click — Reusable method created using api;s', async () => {
+    await aPIFlowsPage.reusableDemoUseCase(request, vars);
+  });
+});
