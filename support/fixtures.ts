@@ -1,5 +1,5 @@
 import { test as base, expect } from "@playwright/test";
-import { APIFlowsPage } from "../pageobjects/ApiflowsPage";
+import { APIFlowsPage } from "../pageobjects/APIFlowsPage";
 import { CommonPage } from "../pageobjects/CommonPage";
 
 type AppFixtures = {
