@@ -1,0 +1,45 @@
+{
+  "id": "d6c8928d-0813-494e-96d1-ae306556fdab",
+  "requirementId": "3e17f99e-475e-4a3f-9d25-0a6d73a01b3b",
+  "model": "manual",
+  "createdAt": "2026-07-12T02:22:36.814Z",
+  "plan": {
+    "version": 1,
+    "suiteName": "API Testing",
+    "cases": [
+      {
+        "id": "api-testing-demo",
+        "title": "API Testing - Demo",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "step1",
+            "action": "tap",
+            "targetDescription": "Call ImportedApis.loginGetAccessRefreshToken",
+            "screenName": "ImportedApis",
+            "pageObjectMethod": "loginGetAccessRefreshToken"
+          },
+          {
+            "id": "step2",
+            "action": "tap",
+            "targetDescription": "Call ImportedApis.getAuthenticatedUserMe",
+            "screenName": "ImportedApis",
+            "pageObjectMethod": "getAuthenticatedUserMe"
+          },
+          {
+            "id": "step3",
+            "action": "tap",
+            "targetDescription": "Call ImportedApis.refreshToken",
+            "screenName": "ImportedApis",
+            "pageObjectMethod": "refreshToken"
+          }
+        ],
+        "tags": []
+      }
+    ]
+  }
+}
