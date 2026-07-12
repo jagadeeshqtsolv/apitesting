@@ -37,6 +37,8 @@
         "action": "fill",
         "targetDescription": "fill in search box with DB Value for Demo",
         "locatorHint": "aria-label=\"Search\"",
+        "screenName": "Common",
+        "pageObjectMethod": "search",
         "value": "{{db.Name}}"
       },
       {

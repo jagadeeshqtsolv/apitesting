@@ -49,7 +49,7 @@ test('API & DB + UI Together', { tag: ["@P1","@api-db-together","@req-3e17f99e-4
     await page.goto('https://google.com');
   });
   await test.step('Fill — fill in search box with DB Value for Demo — (aria-label="Search")', async () => {
-    await commonPage.fillFillInSearchBoxWithDbValueForDemo(vars["db.Name"]);
+    await commonPage.search(vars["db.Name"]);
   });
   await test.step('Custom code - Entering Keyboard action', async () => {
     await page.keyboard.press('Enter');
