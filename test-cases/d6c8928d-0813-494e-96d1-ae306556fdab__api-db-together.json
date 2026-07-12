@@ -1,0 +1,51 @@
+{
+  "id": "api-db-together",
+  "testPlanId": "d6c8928d-0813-494e-96d1-ae306556fdab",
+  "requirementId": "3e17f99e-475e-4a3f-9d25-0a6d73a01b3b",
+  "suiteName": "API Testing",
+  "case": {
+    "id": "api-db-together",
+    "title": "API & DB + UI Together",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "step1",
+        "action": "tap",
+        "targetDescription": "Call ImportedApis.loginGetAccessRefreshToken",
+        "screenName": "ImportedApis",
+        "pageObjectMethod": "loginGetAccessRefreshToken"
+      },
+      {
+        "id": "step2",
+        "action": "tap",
+        "targetDescription": "Query DbQueries.findAccountsUsingSOQL",
+        "screenName": "DbQueries",
+        "pageObjectMethod": "findAccountsUsingSOQL"
+      },
+      {
+        "id": "step3",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Google.com",
+        "value": "https://google.com"
+      },
+      {
+        "id": "step4",
+        "action": "fill",
+        "targetDescription": "fill in search box with DB Value for Demo",
+        "locatorHint": "aria-label=\"Search\"",
+        "value": "{{db.Name}}"
+      },
+      {
+        "id": "step5",
+        "action": "fill",
+        "targetDescription": "Custom code - Entering Keyboard action",
+        "customCode": "await page.keyboard.press('Enter');"
+      }
+    ],
+    "tags": []
+  }
+}

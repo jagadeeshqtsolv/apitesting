@@ -4,10 +4,12 @@ import { bindParams, getByPath, getConnection } from './_runtime.salesforce-soql
 
 export class DbQueries {
   async findAccountsUsingSOQL(vars: Record<string, string>): Promise<Record<string, string>> {
-    const { text } = bindParams("SELECT Account.Id, Account.Name, Account.Type, Account.ParentId FROM Account", vars, env);
+    const { text } = bindParams("SELECT Account.Id, Account.Name, Account.Type, Account.ParentId FROM Account WHERE Name = 'Edge Communications'", vars, env);
     const conn = await getConnection("DB_ACTIVE_SALESFORCE_SOQL_SALESFORCE_");
     const result = await conn.query(text);
     const row = result.records[0] as Record<string, unknown> | undefined;
-    return {};
+    return {
+      "db.Name": String(getByPath(row, "Name") ?? ""),
+    };
   }
 }

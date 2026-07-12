@@ -34,3 +34,24 @@ test('Salsesforce - SOQL Query', { tag: ["@P1","@salsesforce-soql-query","@req-3
     console.log(vars)
   });
 });
+
+test('API & DB + UI Together', { tag: ["@P1","@api-db-together","@req-3e17f99e-475e-4a3f-9d25-0a6d73a01b3b"] }, async ({ page, request, commonPage }) => {
+  const vars: Record<string, string> = {};
+  const importedApis = new ImportedApis();
+  const dbQueries = new DbQueries();
+  await test.step('Click — Call ImportedApis.loginGetAccessRefreshToken', async () => {
+    Object.assign(vars, await importedApis.loginGetAccessRefreshToken(request, vars));
+  });
+  await test.step('Click — Query DbQueries.findAccountsUsingSOQL', async () => {
+    Object.assign(vars, await dbQueries.findAccountsUsingSOQL(vars));
+  });
+  await test.step('Navigate to URL — Navigate to Google.com', async () => {
+    await page.goto('https://google.com');
+  });
+  await test.step('Fill — fill in search box with DB Value for Demo — (aria-label="Search")', async () => {
+    await commonPage.fillFillInSearchBoxWithDbValueForDemo(vars["db.Name"]);
+  });
+  await test.step('Custom code - Entering Keyboard action', async () => {
+    await page.keyboard.press('Enter');
+  });
+});
