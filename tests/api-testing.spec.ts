@@ -1,5 +1,6 @@
 import { test, expect } from '@support/fixtures';
 import env from '@support/env';
+import { DbQueries } from '../db/DbQueries';
 import { ImportedApis } from '../api/ImportedApis';
 
 test('API Testing - Demo', { tag: ["@P1","@api-testing-demo","@req-3e17f99e-475e-4a3f-9d25-0a6d73a01b3b"] }, async ({ page, request }) => {
@@ -20,5 +21,13 @@ test('Re-usable - API - Demo Usecase', { tag: ["@reusable","@P1","@re-usable-api
   const vars: Record<string, string> = {};
   await test.step('Click — Reusable method created using api;s', async () => {
     await aPIFlowsPage.reusableDemoUseCase(request, vars);
+  });
+});
+
+test('Salsesforce - SOQL Query', { tag: ["@P1","@salsesforce-soql-query","@req-3e17f99e-475e-4a3f-9d25-0a6d73a01b3b"] }, async ({ page }) => {
+  const vars: Record<string, string> = {};
+  const dbQueries = new DbQueries();
+  await test.step('Click — Query DbQueries.findAccountsUsingSOQL', async () => {
+    Object.assign(vars, await dbQueries.findAccountsUsingSOQL(vars));
   });
 });

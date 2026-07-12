@@ -1,0 +1,25 @@
+{
+  "id": "salsesforce-soql-query",
+  "testPlanId": "d6c8928d-0813-494e-96d1-ae306556fdab",
+  "requirementId": "3e17f99e-475e-4a3f-9d25-0a6d73a01b3b",
+  "suiteName": "API Testing",
+  "case": {
+    "id": "salsesforce-soql-query",
+    "title": "Salsesforce - SOQL Query",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "step1",
+        "action": "tap",
+        "targetDescription": "Query DbQueries.findAccountsUsingSOQL",
+        "screenName": "DbQueries",
+        "pageObjectMethod": "findAccountsUsingSOQL"
+      }
+    ],
+    "tags": []
+  }
+}

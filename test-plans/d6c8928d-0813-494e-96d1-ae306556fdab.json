@@ -60,6 +60,25 @@
         "tags": [
           "reusable"
         ]
+      },
+      {
+        "id": "salsesforce-soql-query",
+        "title": "Salsesforce - SOQL Query",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "step1",
+            "action": "tap",
+            "targetDescription": "Query DbQueries.findAccountsUsingSOQL",
+            "screenName": "DbQueries",
+            "pageObjectMethod": "findAccountsUsingSOQL"
+          }
+        ],
+        "tags": []
       }
     ]
   }
