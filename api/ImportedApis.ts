@@ -19,9 +19,7 @@ export class ImportedApis {
     const headers: Record<string, string> = {};
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"hello\": \"world\"
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"hello\": \"world\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -32,9 +30,7 @@ export class ImportedApis {
     const headers: Record<string, string> = {};
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{
-  \"hello\": \"world updated\"
-}", vars, env) });
+    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{\n  \"hello\": \"world updated\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PUT", url.toString(), body);
     return {};
@@ -45,9 +41,7 @@ export class ImportedApis {
     const headers: Record<string, string> = {};
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{
-  \"hello\": \"world patched\"
-}", vars, env) });
+    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{\n  \"hello\": \"world patched\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PATCH", url.toString(), body);
     return {};
@@ -78,11 +72,7 @@ export class ImportedApis {
     const headers: Record<string, string> = {};
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"username\": \"{{env.username}}\",
-  \"password\": \"{{env.password}}\",
-  \"expiresInMins\": 30
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"username\": \"{{env.username}}\",\n  \"password\": \"{{env.password}}\",\n  \"expiresInMins\": 30\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [200], "POST", url.toString(), body);
     return {
@@ -108,10 +98,7 @@ export class ImportedApis {
     const headers: Record<string, string> = {};
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"refreshToken\": \"{{refreshToken}}\",
-  \"expiresInMins\": 30
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"refreshToken\": \"{{refreshToken}}\",\n  \"expiresInMins\": 30\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [200], "POST", url.toString(), body);
     return {
@@ -125,11 +112,7 @@ export class ImportedApis {
     const headers: Record<string, string> = {};
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"username\": \"{{env.username}}\",
-  \"password\": \"{{env.password}}\",
-  \"expiresInMins\": 30
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"username\": \"{{env.username}}\",\n  \"password\": \"{{env.password}}\",\n  \"expiresInMins\": 30\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [200], "POST", url.toString(), body);
     return {
@@ -273,32 +256,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"title\": \"{{env.newProductTitle}}\",
-  \"description\": \"Product description\",
-  \"price\": 19.99,
-  \"discountPercentage\": 5.0,
-  \"rating\": 4.5,
-  \"stock\": 50,
-  \"category\": \"stationery\",
-  \"brand\": \"BMW\",
-  \"tags\": [
-    \"pencil\",
-    \"writing\"
-  ],
-  \"sku\": \"BMW001\",
-  \"weight\": 0.1,
-  \"dimensions\": {
-    \"width\": 1.0,
-    \"height\": 20.0,
-    \"depth\": 1.0
-  },
-  \"warrantyInformation\": \"1 year warranty\",
-  \"shippingInformation\": \"Ships in 1 week\",
-  \"availabilityStatus\": \"In Stock\",
-  \"returnPolicy\": \"30 days return policy\",
-  \"minimumOrderQuantity\": 1
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"title\": \"{{env.newProductTitle}}\",\n  \"description\": \"Product description\",\n  \"price\": 19.99,\n  \"discountPercentage\": 5.0,\n  \"rating\": 4.5,\n  \"stock\": 50,\n  \"category\": \"stationery\",\n  \"brand\": \"BMW\",\n  \"tags\": [\n    \"pencil\",\n    \"writing\"\n  ],\n  \"sku\": \"BMW001\",\n  \"weight\": 0.1,\n  \"dimensions\": {\n    \"width\": 1.0,\n    \"height\": 20.0,\n    \"depth\": 1.0\n  },\n  \"warrantyInformation\": \"1 year warranty\",\n  \"shippingInformation\": \"Ships in 1 week\",\n  \"availabilityStatus\": \"In Stock\",\n  \"returnPolicy\": \"30 days return policy\",\n  \"minimumOrderQuantity\": 1\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -310,9 +268,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{
-  \"title\": \"{{env.newProductTitle}} +1\"
-}", vars, env) });
+    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{\n  \"title\": \"{{env.newProductTitle}} +1\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PUT", url.toString(), body);
     return {};
@@ -324,9 +280,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{
-  \"price\": 24.99
-}", vars, env) });
+    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{\n  \"price\": 24.99\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PATCH", url.toString(), body);
     return {};
@@ -395,19 +349,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"userId\": \"{{userId}}\",
-  \"products\": [
-    {
-      \"id\": 144,
-      \"quantity\": 4
-    },
-    {
-      \"id\": 98,
-      \"quantity\": 1
-    }
-  ]
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"userId\": \"{{userId}}\",\n  \"products\": [\n    {\n      \"id\": 144,\n      \"quantity\": 4\n    },\n    {\n      \"id\": 98,\n      \"quantity\": 1\n    }\n  ]\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -419,15 +361,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{
-  \"merge\": true,
-  \"products\": [
-    {
-      \"id\": 1,
-      \"quantity\": 1
-    }
-  ]
-}", vars, env) });
+    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{\n  \"merge\": true,\n  \"products\": [\n    {\n      \"id\": 1,\n      \"quantity\": 1\n    }\n  ]\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PUT", url.toString(), body);
     return {};
@@ -555,32 +489,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"name\": \"Tasty Pizza\",
-  \"ingredients\": [
-    \"Pizza dough\",
-    \"Tomato sauce\",
-    \"Mozzarella cheese\"
-  ],
-  \"instructions\": [
-    \"Preheat oven\",
-    \"Add toppings\",
-    \"Bake\"
-  ],
-  \"prepTimeMinutes\": 20,
-  \"cookTimeMinutes\": 15,
-  \"servings\": 4,
-  \"difficulty\": \"Easy\",
-  \"cuisine\": \"Italian\",
-  \"caloriesPerServing\": 300,
-  \"tags\": [
-    \"Pizza\",
-    \"Italian\"
-  ],
-  \"mealType\": [
-    \"Dinner\"
-  ]
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"name\": \"Tasty Pizza\",\n  \"ingredients\": [\n    \"Pizza dough\",\n    \"Tomato sauce\",\n    \"Mozzarella cheese\"\n  ],\n  \"instructions\": [\n    \"Preheat oven\",\n    \"Add toppings\",\n    \"Bake\"\n  ],\n  \"prepTimeMinutes\": 20,\n  \"cookTimeMinutes\": 15,\n  \"servings\": 4,\n  \"difficulty\": \"Easy\",\n  \"cuisine\": \"Italian\",\n  \"caloriesPerServing\": 300,\n  \"tags\": [\n    \"Pizza\",\n    \"Italian\"\n  ],\n  \"mealType\": [\n    \"Dinner\"\n  ]\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -592,11 +501,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{
-  \"name\": \"Updated Recipe Name\",
-  \"difficulty\": \"Medium\",
-  \"caloriesPerServing\": 350
-}", vars, env) });
+    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{\n  \"name\": \"Updated Recipe Name\",\n  \"difficulty\": \"Medium\",\n  \"caloriesPerServing\": 350\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PUT", url.toString(), body);
     return {};
@@ -608,9 +513,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{
-  \"servings\": 6
-}", vars, env) });
+    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{\n  \"servings\": 6\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PATCH", url.toString(), body);
     return {};
@@ -751,11 +654,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"firstName\": \"{{env.newUserFirstName}}\",
-  \"lastName\": \"{{env.newUserLastName}}\",
-  \"age\": 25
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"firstName\": \"{{env.newUserFirstName}}\",\n  \"lastName\": \"{{env.newUserLastName}}\",\n  \"age\": 25\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -767,9 +666,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{
-  \"lastName\": \"{{env.newUserLastName}}\"
-}", vars, env) });
+    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{\n  \"lastName\": \"{{env.newUserLastName}}\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PUT", url.toString(), body);
     return {};
@@ -781,9 +678,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{
-  \"email\": \"{{env.newUserEmail}}\"
-}", vars, env) });
+    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{\n  \"email\": \"{{env.newUserEmail}}\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PATCH", url.toString(), body);
     return {};
@@ -933,14 +828,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"title\": \"{{env.newPostTitle}}\",
-  \"body\": \"Post content goes here.\",
-  \"userId\": \"{{userId}}\",
-  \"tags\": [
-    \"general\"
-  ]
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"title\": \"{{env.newPostTitle}}\",\n  \"body\": \"Post content goes here.\",\n  \"userId\": \"{{userId}}\",\n  \"tags\": [\n    \"general\"\n  ]\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -952,9 +840,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{
-  \"title\": \"{{env.newPostTitle}} (updated)\"
-}", vars, env) });
+    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{\n  \"title\": \"{{env.newPostTitle}} (updated)\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PUT", url.toString(), body);
     return {};
@@ -966,9 +852,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{
-  \"views\": 500
-}", vars, env) });
+    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{\n  \"views\": 500\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PATCH", url.toString(), body);
     return {};
@@ -1037,11 +921,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"body\": \"{{env.newCommentBody}}\",
-  \"postId\": \"{{env.postId}}\",
-  \"userId\": \"{{userId}}\"
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"body\": \"{{env.newCommentBody}}\",\n  \"postId\": \"{{env.postId}}\",\n  \"userId\": \"{{userId}}\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -1053,9 +933,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{
-  \"body\": \"{{env.newCommentBody}} (edited)\"
-}", vars, env) });
+    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{\n  \"body\": \"{{env.newCommentBody}} (edited)\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PUT", url.toString(), body);
     return {};
@@ -1067,9 +945,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{
-  \"likes\": 10
-}", vars, env) });
+    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{\n  \"likes\": 10\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PATCH", url.toString(), body);
     return {};
@@ -1149,11 +1025,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"todo\": \"{{env.newTodoText}}\",
-  \"completed\": false,
-  \"userId\": \"{{userId}}\"
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"todo\": \"{{env.newTodoText}}\",\n  \"completed\": false,\n  \"userId\": \"{{userId}}\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -1165,9 +1037,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{
-  \"completed\": true
-}", vars, env) });
+    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{\n  \"completed\": true\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PUT", url.toString(), body);
     return {};
@@ -1179,9 +1049,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{
-  \"completed\": false
-}", vars, env) });
+    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{\n  \"completed\": false\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PATCH", url.toString(), body);
     return {};
@@ -1262,12 +1130,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"json\": {
-    \"message\": \"Hello from my custom API\"
-  },
-  \"method\": \"GET\"
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"json\": {\n    \"message\": \"Hello from my custom API\"\n  },\n  \"method\": \"GET\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -1359,9 +1222,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{
-  \"example\": \"payload\"
-}", vars, env) });
+    const res = await request.post(url.toString(), { headers, data: resolveTemplate("{\n  \"example\": \"payload\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "POST", url.toString(), body);
     return {};
@@ -1373,9 +1234,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{
-  \"example\": \"payload\"
-}", vars, env) });
+    const res = await request.put(url.toString(), { headers, data: resolveTemplate("{\n  \"example\": \"payload\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PUT", url.toString(), body);
     return {};
@@ -1387,9 +1246,7 @@ export class ImportedApis {
     headers["Content-Type"] = resolveTemplate("application/json", vars, env);
     headers["Authorization"] = resolveTemplate("Bearer {{bearerToken}}", vars, env);
     if (headers["Content-Type"] === undefined) headers["Content-Type"] = "application/json";
-    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{
-  \"example\": \"payload\"
-}", vars, env) });
+    const res = await request.patch(url.toString(), { headers, data: resolveTemplate("{\n  \"example\": \"payload\"\n}", vars, env) });
     const body: unknown = await res.json().catch(() => null);
     assertStatus(res.status(), [], "PATCH", url.toString(), body);
     return {};
